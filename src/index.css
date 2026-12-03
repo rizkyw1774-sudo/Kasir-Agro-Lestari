@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f6f8f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f3;
+  --bg-hover: #f0fdf4;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --border: #e4e8e6;
+  --border-strong: #cbd5d0;
+  --text-main: #0f172a;
+  --text-muted: #4b5563;
+  --text-light: #9ca3af;
+  --primary: #14532d;
+  --primary-hover: #166534;
+  --primary-bright: #16a34a;
+  --primary-soft: #dcfce7;
+  --primary-tint: #f0fdf4;
+  --primary-border: #86efac;
+  --accent: #0d9488;
+  --accent-soft: #f0fdfa;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .page-title, .modal-title, .brand-title {
+  letter-spacing: -0.015em;
+  font-weight: 800;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  letter-spacing: -0.008em;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #14532d;
+  outline-offset: 2px;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Efek riak interaktif ala Material/iOS pada tombol */
+button,
+[role="button"].ag-ripple-target {
+  position: relative;
+  overflow: hidden;
+}
+
+.ag-rp {
+  position: absolute;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.16;
+  transform: scale(0);
+  animation: agRipple 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes agRipple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Custom Toggle Switch ala iOS (sesuai #cartTaxToggle / addon switch) */
+.ios-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #d1d5db;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  transition: background-color 0.25s var(--ease-ios);
+}
+
+.ios-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s var(--ease-ios);
+}
+
+.ios-switch:checked {
+  background: #34c759;
+}
+
+.ios-switch:checked::after {
+  transform: translateX(18px);
+}
+
+/* Keyboard Shortcut badge */
+.ag-kbd {
+  display: inline-block;
+  font: 600 0.7rem var(--font-sans);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 0 0.35rem;
+  color: var(--text-muted);
+  background: #ffffff;
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Struk Thermal */
+.receipt-paper {
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 16px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.receipt-paper.size-58 {
+  max-width: 248px;
+  padding: 12px;
+  font-size: 11px;
+}
+
+.receipt-paper.size-80 {
+  max-width: 328px;
+  font-size: 12px;
+}
+
+.receipt-paper.size-a5 {
+  max-width: 440px;
+  font-size: 12.5px;
+}
+
+.receipt-divider {
+  border-top: 1px dashed #334155;
+  margin: 8px 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.receipt-row > span:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.receipt-row > span:last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.receipt-row.receipt-row-meta > span:first-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.receipt-row.receipt-row-meta > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: right;
+}
+
+/* Keyframes untuk animasi mikro (sesuai ag-polish reference) */
+@keyframes tapPop {
+  0% { transform: scale(1); }
+  35% {
+    transform: scale(0.94);
+    border-color: #14532d;
+    box-shadow: 0 0 0 4px rgba(20, 83, 45, 0.16);
+  }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+@keyframes ciIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+    background-color: #dcfce7;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    background-color: transparent;
+  }
+}
+
+.animate-tap-pop {
+  animation: tapPop 0.34s var(--ease-ios);
+}
+
+.animate-shake {
+  animation: shake 0.38s ease;
+}
+
+.animate-ci-in {
+  animation: ciIn 0.4s var(--ease-ios) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Aturan Cetak Thermal / PDF */
+@media print {
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body > #root,
+  .spring-modal-backdrop:not(:has(#printArea)),
+  .toast-stack-portal {
+    display: none !important;
+  }
+
+  .spring-modal-backdrop:has(#printArea) {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+
+  .spring-modal-card:has(#printArea) {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    transform: none !important;
+  }
+
+  .spring-modal-header,
+  .spring-modal-footer {
+    display: none !important;
+  }
+
+  .spring-modal-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    flex: none !important;
+  }
+
+  #printArea {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .receipt-paper {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .receipt-paper.size-58 {
+    padding: 1.5mm 2.5mm 6mm;
+    font-size: 10px;
+  }
+
+  .receipt-paper.size-80 {
+    padding: 2mm 4mm 8mm;
+    font-size: 11.5px;
+  }
+
+  .receipt-paper.size-a5 {
+    padding: 8mm 10mm;
+    font-size: 12.5px;
+    max-width: 120mm !important;
+  }
+
+  .receipt-paper div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

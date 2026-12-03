@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.casheirs.agropos" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>Casheirs POS Pertanian</name>
+  <description>Aplikasi Kasir POS Toko Sarana Pertanian Offline dengan Printer Thermal Bluetooth</description>
+
+  <content src="index.html" />
+  <access origin="*" />
+  <allow-intent href="rawbt:*" />
+  <allow-intent href="my.bluetoothprint.scheme:*" />
+  <allow-intent href="https://wa.me/*" />
+  <allow-intent href="tel:*" />
+
+  <preference name="Fullscreen" value="false" />
+  <preference name="AndroidInsecureFileModeEnabled" value="true" />
+
+  <platform name="android">
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <uses-permission android:name="android.permission.BLUETOOTH" />
+      <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+      <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+      <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+      <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+      <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    </config-file>
+    <icon src="pwa-512x512.png" />
+  </platform>
+</widget>

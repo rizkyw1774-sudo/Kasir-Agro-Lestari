@@ -1,0 +1,69 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & build web bundle
+        run: |
+          npm install
+          npm run build
+
+      - name: Wrap with Capacitor Android & inject Bluetooth permissions
+        run: |
+          npm install --no-save @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6
+          npx cap init "Casheirs POS Pertanian" "com.casheirs.agropos" --web-dir dist
+          npx cap add android
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(p, "utf8");
+            const perms = `
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <queries>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="rawbt" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="my.bluetoothprint.scheme" /></intent>
+    </queries>\n    `;
+            xml = xml.replace("<application", perms + "<application");
+            fs.writeFileSync(p, xml);
+          '
+          npx cap copy android
+
+      - name: Compile Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename and Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Casheirs-Agro-POS-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

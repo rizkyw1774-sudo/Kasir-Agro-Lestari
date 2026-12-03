@@ -1,0 +1,6 @@
+{
+  "name": "Casheirs — POS Toko Pertanian",
+  "description": "Aplikasi kasir (POS) toko pertanian lengkap dengan manajemen produk, kemasan varian, bahan curah repack, bon petani, dompet kas, laporan laba rugi, dan transfer stok gudang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
